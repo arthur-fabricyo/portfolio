@@ -11,7 +11,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
       href={project.href ?? "#"}
       target={project.href ? "_blank" : undefined}
       rel={project.href ? "noopener noreferrer" : undefined}
-      className="group flex h-full flex-col rounded-xl border border-dashed border-line bg-surface/30 p-6 transition hover:border-accent/40 hover:bg-surface/60"
+      data-spotlight
+      className="group flex h-full flex-col rounded-xl border border-dashed border-line bg-background/60 p-6 backdrop-blur-sm transition hover:-translate-y-1 hover:border-accent/30"
     >
       <header className="mb-5 flex items-start justify-between gap-4">
         <div className="flex items-baseline gap-3 font-mono text-xs text-dim">

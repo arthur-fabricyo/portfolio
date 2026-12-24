@@ -14,12 +14,12 @@ export type Language = {
 
 export const education: EducationItem[] = [
   {
-    id: "bai-piit",
+    id: "bai-pit",
     degree: "Bacharelado em Inteligência Artificial (B.A.I)",
-    institution: "Piauí Instituto de Tecnologia (PIIT)",
+    institution: "Piauí Instituto de Tecnologia (PIT)",
     period: "previsão: ago 2029",
     notes: [
-      "Autodidata em React, React Native e ecossistema Node.js.",
+      "Autodidata em React, Node.js, Java/Spring Boot e Kotlin/Android.",
       "Certificações Rocketseat, Udemy e Alura — incluindo Administração de Sistemas Linux.",
     ],
   },

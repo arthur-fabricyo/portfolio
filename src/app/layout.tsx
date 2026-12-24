@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Cinzel, Inter, JetBrains_Mono } from "next/font/google";
+import { AbyssCanvas } from "@/components/fx/AbyssCanvas";
+import { MotionEffects } from "@/components/fx/MotionEffects";
 import "./globals.css";
 
 const inter = Inter({
@@ -16,15 +18,26 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const cinzel = Cinzel({
+  subsets: ["latin"],
+  variable: "--font-cinzel",
+  weight: ["500", "600"],
+  display: "swap",
+});
+
+// Marca o documento antes da pintura: só então os blocos começam escondidos
+// para a revelação ao rolar. Sem JS ou com movimento reduzido, tudo aparece.
+const motionFlag = `if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.motion="on"`;
+
 export const metadata: Metadata = {
   title: "Arthur Fabrícyo — Desenvolvedor Full Stack",
   description:
-    "Desenvolvedor full stack focado em React, Next.js, Node.js e integração de IA generativa em produto. Baseado em Teresina, PI.",
+    "Desenvolvedor full stack em Java/Spring Boot e TypeScript (React, Next.js, Node.js), com IA aplicada a produto. Baseado em Teresina, PI.",
   authors: [{ name: "Arthur Fabrícyo" }],
   openGraph: {
     title: "Arthur Fabrícyo — Desenvolvedor Full Stack",
     description:
-      "Web e mobile no ecossistema JavaScript/TypeScript, com foco em tracking, CRM e IA.",
+      "Sistemas web e mobile de ponta a ponta com Java, Spring Boot, TypeScript e IA aplicada.",
     locale: "pt_BR",
     type: "website",
   },
@@ -38,9 +51,17 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${inter.variable} ${jetbrains.variable} antialiased`}
+      className={`${inter.variable} ${jetbrains.variable} ${cinzel.variable} antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-screen">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+      </head>
+      <body className="min-h-screen">
+        <AbyssCanvas />
+        {children}
+        <MotionEffects />
+      </body>
     </html>
   );
 }

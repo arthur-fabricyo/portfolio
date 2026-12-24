@@ -40,22 +40,22 @@ export function Terminal() {
           <span className="text-foreground">stack</span>
           <span className="text-muted">:</span>{" "}
           <span className="text-muted">[</span>
+          <span className="text-accent">{`"Java"`}</span>
+          <span className="text-muted">,</span>{" "}
           <span className="text-accent">{`"TypeScript"`}</span>
           <span className="text-muted">,</span>{" "}
           <span className="text-accent">{`"React"`}</span>
-          <span className="text-muted">,</span>{" "}
-          <span className="text-accent">{`"Node"`}</span>
           <span className="text-muted">]</span>
           <span className="text-muted">,</span>
           {"\n  "}
           <span className="text-foreground">focus</span>
           <span className="text-muted">:</span>{" "}
-          <span className="text-accent">{`"IA + DevOps"`}</span>
+          <span className="text-accent">{`"Spring + Next + IA"`}</span>
           <span className="text-muted">,</span>
           {"\n  "}
           <span className="text-foreground">status</span>
           <span className="text-muted">:</span>{" "}
-          <span className="text-accent">{`"disponível"`}</span>
+          <span className="text-accent">{`"aberto a conversas"`}</span>
           <span className="text-muted">,</span>
           {"\n"}
           <span className="text-muted">{"}"}</span>{" "}
