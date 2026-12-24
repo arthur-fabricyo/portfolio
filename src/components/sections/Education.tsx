@@ -4,15 +4,15 @@ import { ProficiencyBar } from "@/components/ui/ProficiencyBar";
 
 export function Education() {
   return (
-    <section id="formacao" className="border-b border-line">
-      <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+    <section id="formacao" className="relative border-b border-line">
+      <div className="relative mx-auto max-w-6xl px-6 py-20 lg:py-28">
         <SectionHeading
           index="05 / formação"
           title="aprendizado contínuo"
           subtitle="Educação & idiomas"
         />
 
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div data-reveal className="grid gap-10 lg:grid-cols-2">
           <div>
             <h3 className="mb-5 font-mono text-xs uppercase tracking-widest text-dim">
               Formação
@@ -21,7 +21,8 @@ export function Education() {
               {education.map((item) => (
                 <li
                   key={item.id}
-                  className="rounded-xl border border-dashed border-line bg-surface/30 p-5"
+                  data-spotlight
+                  className="rounded-xl border border-dashed border-line bg-background/60 p-5 backdrop-blur-sm"
                 >
                   <h4 className="text-base font-medium text-foreground">
                     {item.degree}

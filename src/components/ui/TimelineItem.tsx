@@ -1,4 +1,5 @@
 import type { ExperienceItem } from "@/data/experience";
+import { formatPeriod } from "@/lib/experience-time";
 
 type TimelineItemProps = {
   item: ExperienceItem;
@@ -25,7 +26,7 @@ export function TimelineItem({ item }: TimelineItemProps) {
           <span className="text-muted">@</span>
           <span className="text-accent">{item.company}</span>
         </div>
-        <span className="font-mono text-xs text-dim">{item.period}</span>
+        <span className="font-mono text-xs text-dim">{formatPeriod(item)}</span>
       </header>
 
       <ul className="space-y-2 text-sm leading-relaxed text-muted">

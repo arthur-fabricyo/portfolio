@@ -1,21 +1,121 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0a0a0a;
-  --color-foreground: #fafafa;
-  --color-accent: #00f5d4;
-  --color-accent-2: #7c3aed;
-  --color-muted: rgba(250, 250, 250, 0.55);
-  --color-dim: rgba(250, 250, 250, 0.38);
-  --color-line: rgba(250, 250, 250, 0.08);
-  --color-surface: rgba(250, 250, 250, 0.03);
+  /* Paleta "abismo": preto azulado, luz de alma pálida e carmesim de eclipse. */
+  --color-background: #06070b;
+  --color-foreground: #eef2fb;
+  --color-accent: #b8d4ff;
+  --color-accent-2: #7f97c4;
+  --color-muted: rgba(226, 232, 248, 0.6);
+  --color-dim: rgba(226, 232, 248, 0.4);
+  --color-line: rgba(184, 212, 255, 0.1);
+  --color-surface: rgba(184, 212, 255, 0.035);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+/* ───────────── Regiões: a paleta muda conforme a seção na tela ─────────────
+   As cores são propriedades registradas para que a troca seja um degradê
+   suave, e não um salto. */
+@property --color-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b8d4ff;
+}
+@property --color-accent-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #7f97c4;
+}
+@property --zone-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(127, 151, 196, 0.1);
+}
+@property --zone-floor {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #06070b;
+}
+html {
+  --zone-glow: rgba(127, 151, 196, 0.1);
+  --zone-floor: #06070b;
+  transition:
+    --color-accent 1.4s ease,
+    --color-accent-2 1.4s ease,
+    --zone-glow 1.4s ease,
+    --zone-floor 1.4s ease;
+}
+/* Topo: luz pálida sobre o escuro */
+html[data-zone="top"] {
+  --color-accent: #e8eefc;
+  --color-accent-2: #7f97c4;
+  --zone-glow: rgba(127, 151, 196, 0.11);
+}
+/* Encruzilhada: azul-acinzentado pálido */
+html[data-zone="sobre"] {
+  --color-accent: #c4d4f2;
+  --color-accent-2: #7d8fb3;
+  --zone-glow: rgba(125, 143, 179, 0.09);
+}
+/* Caminho verde: musgo */
+html[data-zone="stack"] {
+  --color-accent: #9be8a4;
+  --color-accent-2: #3f9a5e;
+  --zone-glow: rgba(63, 154, 94, 0.1);
+  --zone-floor: #050906;
+}
+/* Seiva azul */
+html[data-zone="projetos"] {
+  --color-accent: #8fd8ff;
+  --color-accent-2: #2e8fe0;
+  --zone-glow: rgba(46, 143, 224, 0.12);
+  --zone-floor: #04070c;
+}
+/* Morada dos deuses: ouro pálido */
+html[data-zone="experiencia"] {
+  --color-accent: #f2dc95;
+  --color-accent-2: #c9962e;
+  --zone-glow: rgba(201, 150, 46, 0.1);
+  --zone-floor: #0a0805;
+}
+/* Pico de cristal: rosa */
+html[data-zone="formacao"] {
+  --color-accent: #ffc0ee;
+  --color-accent-2: #d14fb0;
+  --zone-glow: rgba(209, 79, 176, 0.1);
+  --zone-floor: #0a050a;
+}
+/* O vazio */
+html[data-zone="contato"] {
+  --color-accent: #ece9f5;
+  --color-accent-2: #6b4fa8;
+  --zone-glow: rgba(60, 30, 110, 0.14);
+  --zone-floor: #010102;
+}
+
+/* Cursor: imagem do ferrão enviada pelo Arthur (public/nail*.png) */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor: url("/nail.png") 2 2, auto;
+    cursor: image-set(url("/nail.png") 1x, url("/nail@2x.png") 2x) 2 2, auto;
+  }
+  a,
+  button,
+  [role="button"],
+  label,
+  summary {
+    cursor: url("/nail-hover.png") 3 3, pointer;
+    cursor: image-set(url("/nail-hover.png") 1x, url("/nail-hover@2x.png") 2x) 3 3, pointer;
+  }
 }
 
 body {
@@ -27,7 +127,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: #0a0a0a;
+  color: #06070b;
 }
 
 @keyframes cursor-blink {
@@ -52,4 +152,477 @@ body {
 
 .status-pulse {
   animation: status-pulse 2s ease-in-out infinite;
+}
+
+/* ───────────────────────── Efeitos ───────────────────────── */
+
+body {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, var(--zone-glow), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, var(--zone-glow), transparent 70%),
+    var(--zone-floor);
+  background-attachment: fixed;
+}
+
+/* Vinheta: escurece as bordas como uma caverna; no vazio, fecha mais. */
+html[data-zone="contato"] body::after {
+  background: radial-gradient(ellipse 100% 80% at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.8));
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55));
+}
+
+/* Disco escuro com coroa de luz pálida, no topo */
+.eclipse {
+  position: relative;
+  width: min(30rem, 80vw);
+  aspect-ratio: 1;
+}
+.eclipse > div {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+}
+.eclipse-halo {
+  inset: -30% !important;
+  background: radial-gradient(circle, rgba(200, 215, 245, 0.28), rgba(127, 151, 196, 0.08) 45%, transparent 68%);
+  filter: blur(20px);
+  animation: eclipse-breathe 6s ease-in-out infinite;
+}
+.eclipse-corona {
+  inset: -8% !important;
+  background: conic-gradient(
+    from 0deg,
+    rgba(240, 245, 255, 0.85),
+    rgba(127, 151, 196, 0.12) 12%,
+    rgba(214, 226, 250, 0.8) 22%,
+    rgba(40, 55, 90, 0.2) 35%,
+    rgba(245, 248, 255, 0.9) 48%,
+    rgba(127, 151, 196, 0.1) 60%,
+    rgba(200, 215, 245, 0.75) 74%,
+    rgba(40, 55, 90, 0.25) 86%,
+    rgba(240, 245, 255, 0.85)
+  );
+  filter: blur(18px);
+  mask: radial-gradient(circle, transparent 55%, #000 60%, transparent 72%);
+  animation: eclipse-spin 38s linear infinite;
+}
+.eclipse-ring {
+  box-shadow:
+    0 0 0 1px rgba(235, 242, 255, 0.6),
+    0 0 24px 4px rgba(170, 190, 230, 0.55),
+    inset 0 0 30px 6px rgba(127, 151, 196, 0.45);
+  animation: eclipse-breathe 6s ease-in-out infinite;
+}
+.eclipse-disc {
+  inset: 1.5% !important;
+  background: radial-gradient(circle at 42% 38%, #12131a, #020205 70%);
+  box-shadow: inset -10px -14px 40px rgba(0, 0, 0, 0.9);
+}
+@keyframes eclipse-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes eclipse-breathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.025); }
+}
+
+/* Texto dividido */
+.split-part {
+  display: inline-block;
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .split-in .split-part {
+    animation: ink-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.35em) scale(1.08);
+  }
+}
+
+/* Revelação ao rolar — só com JS ligado e movimento permitido. */
+html[data-motion="on"] [data-reveal] {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s ease,
+    filter 0.9s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-motion="on"] [data-reveal].is-in {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+html[data-motion="on"] [data-reveal="words"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+html[data-motion="on"] [data-reveal="words"] .split-part {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(0.5em);
+  transition:
+    opacity 0.7s ease,
+    filter 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-motion="on"] [data-reveal="words"].is-in .split-part {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Brilho que segue o cursor */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 14%, transparent),
+    color-mix(in srgb, var(--color-accent-2) 6%, transparent) 45%,
+    transparent 70%
+  );
+}
+[data-spotlight]:hover::before {
+  opacity: 1;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-accent) 75%, transparent),
+    color-mix(in srgb, var(--color-accent-2) 45%, transparent) 40%,
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+
+[data-magnetic] {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Linha da trajetória */
+.scroll-line {
+  position: absolute;
+  left: 5px;
+  top: 0.5rem;
+  bottom: 0;
+  width: 1px;
+  transform-origin: top;
+  transform: scaleY(var(--line, 0));
+  background: linear-gradient(to bottom, var(--color-accent), var(--color-accent-2));
+  box-shadow: 0 0 12px 1px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+/* Golpe de luz pálida na divisa de cada seção */
+html[data-motion="on"] section[data-slash] {
+  position: relative;
+}
+html[data-motion="on"] section[data-slash]::before,
+html[data-motion="on"] section[data-slash]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: rotate(-1.2deg) scaleX(0);
+  opacity: 0;
+  z-index: 5;
+}
+html[data-motion="on"] section[data-slash]::before {
+  background: linear-gradient(90deg, transparent, #ffffff 40%, #dfe9ff 60%, transparent);
+  box-shadow: 0 0 14px 2px rgba(150, 190, 255, 0.85);
+}
+html[data-motion="on"] section[data-slash]::after {
+  height: 6px;
+  top: -2px;
+  background: linear-gradient(90deg, transparent, rgba(160, 190, 240, 0.55) 30%, rgba(60, 80, 130, 0.4) 80%, transparent);
+  filter: blur(3px);
+}
+html[data-motion="on"] section[data-slash].is-in::before {
+  animation: blade 0.9s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+html[data-motion="on"] section[data-slash].is-in::after {
+  animation: blade-scar 2.4s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+}
+@keyframes blade {
+  0% { opacity: 1; transform: rotate(-1.2deg) scaleX(0); }
+  35% { opacity: 1; transform: rotate(-1.2deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(-1.2deg) scaleX(1); }
+}
+@keyframes blade-scar {
+  0% { opacity: 0; transform: rotate(-1.2deg) scaleX(0); }
+  20% { opacity: 1; transform: rotate(-1.2deg) scaleX(1); }
+  100% { opacity: 0; transform: rotate(-1.2deg) scaleX(1); }
+}
+
+/* Textura de nanquim: grão de papel sobre tudo, bem leve. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 61;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Hachura de nanquim na borda do disco */
+.eclipse-disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(-35deg, rgba(200, 215, 245, 0.16) 0 1px, transparent 1px 5px);
+  mask: radial-gradient(circle, transparent 72%, #000 96%);
+  opacity: 0.8;
+}
+
+/* Avatar no centro do eclipse, flutuando como na arte do perfil */
+.eclipse-avatar {
+  inset: 19% !important;
+  overflow: hidden;
+  background: #887b8f;
+  box-shadow:
+    0 0 0 2px rgba(238, 242, 251, 0.15),
+    0 0 40px 6px rgba(184, 212, 255, 0.18),
+    inset 0 0 40px rgba(6, 7, 11, 0.55);
+}
+.eclipse-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  animation: hover-bob 4.5s ease-in-out infinite;
+}
+@keyframes hover-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4%); }
+}
+
+/* Cipós */
+.vine-sway {
+  transform-origin: 0 0;
+  animation: vine-sway 9s ease-in-out infinite;
+}
+@keyframes vine-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.6deg); }
+}
+/* Casulos de seiva azul: brilho que bate como coração */
+.cocoon {
+  fill: #5cc2ff;
+  stroke: rgba(200, 235, 255, 0.7);
+  stroke-width: 0.8;
+  transform-box: fill-box;
+  transform-origin: center top;
+  filter: drop-shadow(0 0 6px rgba(70, 180, 255, 0.95)) drop-shadow(0 0 14px rgba(70, 180, 255, 0.6));
+  animation: lifebeat 1.6s ease-in-out infinite;
+}
+@keyframes lifebeat {
+  0%, 40%, 100% { opacity: 0.7; transform: scale(1); }
+  10% { opacity: 1; transform: scale(1.12); }
+  20% { opacity: 0.8; transform: scale(1); }
+  28% { opacity: 1; transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vine-draw {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: draw 3.2s 0.4s cubic-bezier(0.3, 0.6, 0.2, 1) forwards;
+  }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Ornamento dos títulos */
+.ornament-gem {
+  fill: rgba(92, 194, 255, 0.35);
+  stroke: #5cc2ff;
+  filter: drop-shadow(0 0 4px rgba(70, 180, 255, 0.9));
+}
+html[data-motion="on"] [data-reveal="draw"] .ornament-line {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  transition: stroke-dashoffset 1.4s 0.3s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+html[data-motion="on"] [data-reveal="draw"] .ornament-gem {
+  opacity: 0;
+  transform: scale(0.3) rotate(-45deg);
+  transform-origin: 120px 8px;
+  transition: opacity 0.6s 0.2s ease, transform 0.8s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-motion="on"] [data-reveal="draw"].is-in .ornament-line {
+  stroke-dashoffset: 0;
+}
+html[data-motion="on"] [data-reveal="draw"].is-in .ornament-gem {
+  opacity: 1;
+  transform: none;
+}
+html[data-motion="on"] [data-reveal="draw"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes blink {
+  0%, 44%, 50%, 100% { transform: scaleY(1); opacity: 0.85; }
+  47% { transform: scaleY(0.08); }
+  70% { opacity: 0.4; }
+}
+
+/* Construtor consertando o poste: batidinhas rápidas do martelo; a lanterna
+   acende aos poucos e depois queima. */
+.builder {
+  width: 150px;
+  height: 110px;
+  transform: scale(1.35);
+  transform-origin: 100% 100%;
+}
+.builder-lamp {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 56px;
+  height: auto;
+  overflow: visible;
+}
+.builder-lamp-light {
+  fill: #ffd9a0;
+  opacity: 0.15;
+  animation:
+    lamp-fix 9s ease-in infinite;
+}
+@keyframes lamp-fix {
+  0% { opacity: 0.12; }
+  30% { opacity: 0.35; }
+  55% { opacity: 0.6; }
+  70%, 92% { opacity: 1; }
+  93% { opacity: 0.2; }
+  95% { opacity: 0.8; }
+  97%, 100% { opacity: 0.12; }
+}
+.builder-glow {
+  position: absolute;
+  right: -14px;
+  bottom: 62px;
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 210, 150, 0.55), transparent 70%);
+  animation: lamp-fix 9s ease-in infinite;
+}
+.builder-guy {
+  position: absolute;
+  left: 39px;
+  bottom: 0;
+  width: 84px;
+  height: 80px;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+}
+.builder-body,
+.builder-hammer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+}
+/* O corpo acompanha cada batida só um pouquinho: inclina 0,7° para o poste
+   e afunda um tiquinho no impacto, voltando no descanso. Mesmo ritmo do
+   martelo, para os dois baterem juntos. */
+.builder-body {
+  transform-origin: 50% 100%;
+  animation: builder-body 0.28s ease-in infinite;
+}
+@keyframes builder-body {
+  0%, 46% { transform: none; }
+  58%, 92% { transform: rotate(0.7deg) translateY(0.3px) scale(1.006, 0.994); }
+  100% { transform: none; }
+}
+/* O martelo gira a partir da mão: ergue para trás e desce no poste. */
+.builder-hammer {
+  transform-origin: 94.5% 36.5%;
+  animation: builder-hammer 0.28s ease-in infinite;
+}
+@keyframes builder-hammer {
+  0%, 46% { transform: rotate(0deg); }
+  58%, 92% { transform: rotate(47deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .builder-body, .builder-hammer, .builder-glow { animation: none; }
+  .builder-lamp-light { animation: none; opacity: 1; }
+  .eclipse-avatar img,
+  .vine-sway,
+  .cocoon {
+    animation: none;
+  }
+  body::before {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .eclipse-halo,
+  .eclipse-corona,
+  .eclipse-ring,
+  .status-pulse,
+  .cursor-blink {
+    animation: none;
+  }
 }
