@@ -25,7 +25,7 @@ export const experience: ExperienceItem[] = [
   {
     id: "act-digital",
     role: "Desenvolvedor Full Stack",
-    company: "Act Digital",
+    company: "Orbita hub",
     start: "2024-08",
     end: "2026-07",
     achievements: [
